@@ -1,0 +1,102 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #1e1e30 #0a0a0f;
+  }
+
+  *::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  *::-webkit-scrollbar-track {
+    background: #0a0a0f;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background: #1e1e30;
+    border-radius: 3px;
+  }
+
+  *::-webkit-scrollbar-thumb:hover {
+    background: #2a2a40;
+  }
+
+  body {
+    @apply bg-gcc-bg text-gcc-text font-sans antialiased;
+    overflow: hidden;
+  }
+}
+
+@layer components {
+  .gcc-card {
+    @apply bg-gcc-card border border-gcc-border rounded-xl p-4 transition-all duration-200;
+  }
+
+  .gcc-card:hover {
+    @apply border-gcc-accent/30 shadow-gcc;
+  }
+
+  .gcc-card-active {
+    @apply bg-gcc-card border border-gcc-accent rounded-xl p-4 shadow-gcc-active;
+  }
+
+  .gcc-btn {
+    @apply px-4 py-2 rounded-lg font-medium text-sm transition-all duration-200
+           bg-gcc-card border border-gcc-border text-gcc-text
+           hover:border-gcc-accent/50 hover:text-gcc-accent
+           active:scale-95;
+  }
+
+  .gcc-btn-accent {
+    @apply px-4 py-2 rounded-lg font-medium text-sm transition-all duration-200
+           bg-gcc-accent/10 border border-gcc-accent/30 text-gcc-accent
+           hover:bg-gcc-accent/20 hover:border-gcc-accent/50
+           active:scale-95;
+  }
+
+  .gcc-input {
+    @apply bg-gcc-bg border border-gcc-border rounded-lg px-3 py-2 text-sm text-gcc-text
+           placeholder-gcc-text-muted outline-none transition-all duration-200
+           focus:border-gcc-accent/50 focus:ring-1 focus:ring-gcc-accent/20;
+  }
+
+  .gcc-slider {
+    @apply w-full h-1.5 bg-gcc-bg rounded-lg appearance-none cursor-pointer
+           [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:w-4
+           [&::-webkit-slider-thumb]:h-4 [&::-webkit-slider-thumb]:rounded-full
+           [&::-webkit-slider-thumb]:bg-gcc-accent [&::-webkit-slider-thumb]:shadow-gcc
+           [&::-webkit-slider-thumb]:cursor-pointer [&::-webkit-slider-thumb]:transition-all
+           [&::-webkit-slider-thumb]:duration-150
+           [&::-webkit-slider-thumb]:hover:scale-110;
+  }
+
+  .gcc-toggle {
+    @apply relative w-10 h-5 bg-gcc-bg border border-gcc-border rounded-full
+           cursor-pointer transition-all duration-200
+           has-[:checked]:bg-gcc-accent/20 has-[:checked]:border-gcc-accent/50;
+  }
+
+  .gcc-toggle::after {
+    content: '';
+    @apply absolute top-0.5 left-0.5 w-3.5 h-3.5 bg-gcc-text-muted rounded-full
+           transition-all duration-200
+           checked:bg-gcc-accent;
+  }
+
+  .gcc-gauge {
+    @apply relative inline-flex items-center justify-center;
+  }
+
+  .temp-cold { @apply text-gcc-green; }
+  .temp-warm { @apply text-gcc-orange; }
+  .temp-hot { @apply text-gcc-red; }
+}
