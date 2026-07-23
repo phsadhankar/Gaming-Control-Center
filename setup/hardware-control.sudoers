@@ -1,0 +1,9 @@
+# nvidia-settings fan control (requires CoolBits in xorg.conf)
+%username ALL=(root) NOPASSWD: /usr/bin/nvidia-settings -a [gpu:0]/GPUFanControlState=1
+%username ALL=(root) NOPASSWD: /usr/bin/nvidia-settings -a [gpu:0]/GPUFanControlState=0
+%username ALL=(root) NOPASSWD: /usr/bin/nvidia-settings -a [fan:0]/GPUTargetFanSpeed=*
+
+# Service management for hardware control daemons
+%username ALL=(root) NOPASSWD: /usr/bin/systemctl restart fancontrol, /usr/bin/systemctl stop fancontrol
+%username ALL=(root) NOPASSWD: /usr/bin/systemctl restart openrgb, /usr/bin/systemctl stop openrgb
+%username ALL=(root) NOPASSWD: /usr/bin/systemctl restart lactd, /usr/bin/systemctl stop lactd

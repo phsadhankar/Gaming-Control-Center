@@ -1,0 +1,2 @@
+# hwmon group access for fan control
+SUBSYSTEM=="hwmon", KERNEL=="hwmon[0-9]*", ACTION=="add", GROUP="hwmon", MODE="0660"

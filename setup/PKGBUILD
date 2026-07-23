@@ -1,0 +1,61 @@
+# Maintainer: GCC <gcc@archlinux>
+pkgname=gaming-control-center
+pkgver=0.1.0
+pkgrel=1
+pkgdesc="Unified Gaming Control Center for Linux - GPU, Fan, RGB, and Performance control"
+arch=('x86_64')
+url="https://github.com/gaming-control-center/gaming-control-center"
+license=('MIT')
+depends=('lm_sensors'
+         'webkit2gtk-4.1'
+         'openssl'
+         'libayatana-appindicator' )
+makedepends=('cargo'
+             'nodejs'
+             'npm'
+             'rust'
+             'webkit2gtk-4.1')
+optdepends=('openrgb: RGB lighting control'
+            'lact: AMD GPU control daemon'
+            'nvidia-utils: NVIDIA GPU control'
+            'mangohud: In-game overlay')
+provides=('gaming-control-center')
+conflicts=()
+source=("$pkgname-$pkgver.tar.gz")
+sha256sums=('SKIP')
+
+build() {
+    cd "$srcdir/$pkgname-$pkgver/frontend"
+    npm ci
+    npm run build
+
+    cd src-tauri
+    cargo build --release --locked
+}
+
+package() {
+    cd "$srcdir/$pkgname-$pkgver/frontend"
+
+    install -Dm755 "src-tauri/target/release/gaming-control-center" \
+        "$pkgdir/usr/bin/gaming-control-center"
+
+    install -Dm644 "src-tauri/tauri.conf.json" \
+        "$pkgdir/usr/share/$pkgname/tauri.conf.json"
+
+    install -Dm755 "$srcdir/gaming-control-center-$pkgver/setup/install.sh" \
+        "$pkgdir/usr/share/$pkgname/setup/install.sh"
+
+    for rule in "$srcdir/gaming-control-center-$pkgver/setup/"*.rules; do
+        install -Dm644 "$rule" \
+            "$pkgdir/usr/share/$pkgname/setup/$(basename $rule)"
+    done
+
+    install -Dm644 "$srcdir/gaming-control-center-$pkgver/setup/openrgb.service" \
+        "$pkgdir/usr/share/$pkgname/setup/openrgb.service"
+
+    install -Dm644 "$srcdir/gaming-control-center-$pkgver/setup/hardware-control.sudoers" \
+        "$pkgdir/usr/share/$pkgname/setup/hardware-control.sudoers"
+
+    install -Dm644 "$srcdir/gaming-control-center-$pkgver/LICENSE" \
+        "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}
